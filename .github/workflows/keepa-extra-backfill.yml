@@ -1,9 +1,11 @@
 name: Keepa Extra History Backfill
 
-# Manual only: daily rating / review count / Buy Box / list price / deal / coupon history from 2025-01-01
+# Daily (schedule, keeps the dashboard live) + manual: daily rating / review count / Buy Box / list price / deal / coupon history from 2025-01-01
 # for our ASINs + 3 competitors -> keepa_data/keepa_extra_daily.csv. Shares the keepa-pull queue
 # so it never runs at the same time as the daily Keepa job.
 on:
+  schedule:
+    - cron: "47 7 * * *"   # daily 07:47 UTC = 12:47 PM PKT (after the BSR backfill)
   workflow_dispatch:
 
 concurrency:
